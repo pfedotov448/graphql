@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zone01 Profile</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <section id="login">
+      <h1>Log in to Zone01</h1>
+
+      <form id="login-form">
+        <label for="identifier">Username or email</label>
+        <input id="identifier" name="identifier" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password"
+               autocomplete="current-password" required>
+
+        <button type="submit">Log in</button>
+        <p id="login-status" role="status"></p>
+      </form>
+    </section>
+
+    <section id="profile" hidden>
+      <h1>Profile</h1>
+      <button id="logout" type="button">Log out</button>
+      <dl>
+        <dt>Username</dt><dd id="profile-login">—</dd>
+        <dt>Total XP</dt><dd id="profile-xp">—</dd>
+        <dt>Audit ratio</dt><dd id="profile-audits">—</dd>
+      </dl>
+
+      <h2>Statistics</h2>
+      <div id="xp-over-time"></div>
+      <div id="xp-by-project"></div>
+    </section>
+  </main>
+</body>
+</html>
