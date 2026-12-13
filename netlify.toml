@@ -1,0 +1,6 @@
+# Netlify configuration for the static site.
+# There is no build step: index.html, the src/ modules and styles.css are served as-is.
+# Publishing the repository root keeps the relative asset paths
+# (./styles.css, ./src/main.js) working on any URL prefix.
+[build]
+  publish = "."

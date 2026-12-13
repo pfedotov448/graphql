@@ -1,9 +1,9 @@
 # Code walkthrough: how GraphQL works in stage 3
 
 This file explains exactly how the app talks to the Zone01 GraphQL server.
-All the code lives in `app.js` — in two places: the `fetchGraphQL` function
-(the transport layer) and the `loadProfile` function (the query itself and
-parsing of the response).
+The code lives in the `src/` folder — in two modules: `fetchGraphQL`
+in `src/api.js` (the transport layer) and `loadProfile` in `src/profile.js`
+(the query itself and parsing of the response).
 
 ---
 
@@ -13,15 +13,17 @@ GraphQL is a query language for APIs. Unlike REST (where each resource has its
 own URL), here **a single address** accepts a request in a `POST` body, and the
 client describes in the query exactly which fields it needs.
 
-Two addresses are defined in the code (lines 1–2 of `app.js`):
+Two addresses are defined in `src/config.js`:
 
 ```js
-const signinUrl   = 'https://platform.zone01.gr/api/auth/signin';
-const graphqlUrl  = 'https://platform.zone01.gr/api/graphql-engine/v1/graphql';
+export const SIGNIN_URL =
+  'https://platform.zone01.gr/api/auth/signin';
+export const GRAPHQL_URL =
+  'https://platform.zone01.gr/api/graphql-engine/v1/graphql';
 ```
 
-- `signinUrl` — here we go to obtain the JWT token (stage 2, login).
-- `graphqlUrl` — all data requests go here. This is the one we care about here.
+- `SIGNIN_URL` — here we go to obtain the JWT token (stage 2, login).
+- `GRAPHQL_URL` — all data requests go here. This is the one we care about here.
 
 The main Zone01 rule: the data the server returns is **tied to the owner of the
 token** — that is, to the user whose JWT we passed. So without a token the data
@@ -36,11 +38,11 @@ query and handle the response. Let's go through it piece by piece.
 
 ```js
 async function fetchGraphQL(query, signal) {
-  const response = await fetch(graphqlUrl, {
+  const response = await fetch(GRAPHQL_URL, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${jwt}`,
+      Authorization: `Bearer ${state.jwt}`,
     },
     body: JSON.stringify({ query }),
     signal,
@@ -51,7 +53,7 @@ What happens here:
 
 - **`method: 'POST'`** — GraphQL is always sent with the POST method to the same URL.
 - **`Content-Type: application/json`** — we tell the server the request body is JSON.
-- **`Authorization: Bearer ${jwt}`** — we pass the JWT from the `jwt` variable as a
+- **`Authorization: Bearer ${state.jwt}`** — we pass the JWT from `state.jwt` as a
   Bearer token. Without it the server won't know whose data to return (and will
   reply 401/403).
 - **`body: JSON.stringify({ query })`** — the request body is a JSON object with a
@@ -60,8 +62,9 @@ What happens here:
   (If variables were needed, we would add a `variables` field too — but this
   project doesn't use them; values are written directly into the query.)
 - **`signal`** — an `AbortSignal` from an `AbortController`. It lets us **cancel**
-  the request, for example when logging out (see `logoutButton` at the bottom of
-  `app.js`). This is not part of GraphQL but protection against "hanging" responses.
+  the request, for example when logging out (see the logout handler in
+  `src/auth.js`). This is not part of GraphQL but protection against "hanging"
+  responses.
 
 ### Parsing the response and handling errors
 
@@ -125,7 +128,7 @@ wrapper. Downstream, in `loadProfile`, we work with this structure.
 
 The assignment requires using **all three forms** of GraphQL queries: basic,
 with arguments, and nested. In `loadProfile` they are combined into **one**
-query — this is allowed. The query string (lines 65–90 of `app.js`):
+query — this is allowed. The query string (in `src/profile.js`):
 
 ```graphql
 query ProfileData {
@@ -241,9 +244,9 @@ const totalXp = transactions.reduce(
   the case where the value arrived as a string; `?? 0` guards against `null`.
 
 ```js
-profileLogin.textContent = user?.login ?? 'No data';
-profileXp.textContent = `${totalXp.toLocaleString()} XP`;
-profileAudits.textContent =
+dom.profileLogin.textContent = user?.login ?? 'No data';
+dom.profileXp.textContent = `${totalXp.toLocaleString()} XP`;
+dom.profileAudits.textContent =
   typeof user?.auditRatio === 'number'
     ? user.auditRatio.toFixed(2)
     : 'No data';

@@ -19,3 +19,21 @@ button {
   padding: 0.65rem;
   font: inherit;
 }
+
+#xp-over-time,
+#xp-by-project {
+  margin-bottom: 1.25rem;
+}
+
+#xp-over-time svg,
+#xp-by-project svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-message {
+  margin: 0;
+  color: #666;
+  font-style: italic;
+}
