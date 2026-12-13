@@ -27,18 +27,35 @@
     </section>
 
     <section id="profile" hidden>
-      <h1>Profile</h1>
-      <button id="logout" type="button">Log out</button>
-      <p id="profile-status" role="status"></p>
-      <dl>
-        <dt>Username</dt><dd id="profile-login">—</dd>
-        <dt>Total XP</dt><dd id="profile-xp">—</dd>
-        <dt>Audit ratio</dt><dd id="profile-audits">—</dd>
-      </dl>
+      <header class="profile-header">
+        <h1>Profile</h1>
+        <button id="logout" type="button">Log out</button>
+      </header>
 
-      <h2>Statistics</h2>
-      <div id="xp-over-time"></div>
-      <div id="xp-by-project"></div>
+      <p id="profile-status" role="status"></p>
+
+      <div class="metrics">
+        <section class="metric" aria-labelledby="username-heading">
+          <h2 id="username-heading">Username</h2>
+          <p id="profile-login">—</p>
+        </section>
+
+        <section class="metric" aria-labelledby="xp-heading">
+          <h2 id="xp-heading">Total XP</h2>
+          <p id="profile-xp">—</p>
+        </section>
+
+        <section class="metric" aria-labelledby="audit-ratio-heading">
+          <h2 id="audit-ratio-heading">Audit ratio</h2>
+          <p id="profile-audits">—</p>
+        </section>
+      </div>
+
+      <section id="statistics" aria-labelledby="statistics-heading">
+        <h2 id="statistics-heading">Statistics</h2>
+        <div id="xp-over-time"></div>
+        <div id="xp-by-project"></div>
+      </section>
     </section>
   </main>
 </body>
