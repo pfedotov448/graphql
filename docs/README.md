@@ -12,3 +12,5 @@ Build and publish a profile page that displays your Zone01 school data. See the 
 | [6. Deployment and verification](06-deployment/README.md) | The published site is available over HTTPS and meets the assignment requirements |
 
 The examples use the username, total XP, and audit ratio. The charts show cumulative XP over time and XP by project. The assignment allows you to choose other metrics and charts.
+
+For a guided, end-to-end walkthrough — from an empty folder to a submitted project — see the [project life cycle](lifecycle.md).

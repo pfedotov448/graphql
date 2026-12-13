@@ -8,4 +8,6 @@
 
 **This stage is complete** when login works with either a username or an email, invalid credentials trigger a clear error, and logout restores the login form.
 
+For a detailed walkthrough of what a JWT is, why the app needs one, and what the login code does, see [explanation.md](explanation.md).
+
 Next, write the [GraphQL queries](../03-graphql/README.md).
